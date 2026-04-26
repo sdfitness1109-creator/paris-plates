@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पॅरिस प्लेट्स</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#c0392b; --red-dark:#96281b; --red-bg:#fdf0ef;
+  --green:#27ae60; --green-bg:#eafaf1;
+  --orange:#e67e22; --orange-bg:#fef5e7;
+  --blue:#2980b9; --blue-bg:#ebf5fb;
+  --purple:#6c3483; --purple-bg:#f5eef8;
+  --dark:#1a1a2e; --text:#2c3e50; --muted:#7f8c8d;
+  --border:#e8eaed; --bg:#f5f6fa;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow2:0 8px 24px rgba(0,0,0,0.14);
+  --r:14px; --rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+body{font-family:'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;}
+
+/* LOGIN */
+#login-screen{min-height:100vh;background:linear-gradient(145deg,var(--red-dark),var(--red),#e74c3c);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;}
+.login-logo{font-size:3rem;font-weight:800;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.3);margin-bottom:.25rem;}
+.login-sub{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:2.5rem;text-align:center;}
+.login-card{background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.login-card h2{font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:var(--dark);text-align:center;}
+
+/* FORMS */
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:.75rem 1rem;border:2px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:1rem;color:var(--text);background:#fff;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--red);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem 1.5rem;border:none;border-radius:var(--rs);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;}
+.btn-primary{background:var(--red);color:#fff;width:100%;}
+.btn-primary:hover{background:var(--red-dark);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--red);color:var(--red);}
+.btn-sm{padding:.4rem .85rem;font-size:.82rem;border-radius:6px;}
+
+/* APP */
+#app{display:none;flex-direction:column;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--red);color:#fff;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(192,57,43,.3);}
+.topbar-title{font-size:1.2rem;font-weight:700;}
+.topbar-btn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.4rem .8rem;border-radius:20px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.3rem;}
+.topbar-btn:hover{background:rgba(255,255,255,.3);}
+.back-btn{background:rgba(255,255,255,.2);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* BOTTOM NAV */
+.bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem .4rem;cursor:pointer;color:var(--muted);font-size:.68rem;font-weight:600;gap:.2rem;border:none;background:none;font-family:inherit;}
+.nav-item.active{color:var(--red);}
+.nav-icon{font-size:1.3rem;}
+
+/* PAGES */
+.page{display:none;padding:1rem;padding-bottom:5rem;}
+.page.active{display:block;}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);padding:1rem;margin-bottom:.8rem;box-shadow:var(--shadow);}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem;}
+.stat-card{background:#fff;border-radius:var(--r);padding:1rem;box-shadow:var(--shadow);}
+.stat-icon{font-size:1.5rem;}
+.stat-value{font-size:1.4rem;font-weight:800;}
+.stat-label{font-size:.72rem;color:var(--muted);font-weight:600;}
+.stat-red .stat-value{color:var(--red);}
+.stat-green .stat-value{color:var(--green);}
+.stat-orange .stat-value{color:var(--orange);}
+.stat-blue .stat-value{color:var(--blue);}
+
+/* TABS */
+.tabs{display:flex;background:#fff;border-radius:30px;padding:4px;margin-bottom:1rem;box-shadow:var(--shadow);}
+.tab{flex:1;padding:.55rem;border-radius:24px;border:none;background:none;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;text-align:center;}
+.tab.active{background:var(--red);color:#fff;}
+
+/* SEARCH */
+.search-box{position:relative;margin-bottom:1rem;}
+.search-box input{width:100%;padding:.75rem 1rem .75rem 2.5rem;border:2px solid var(--border);border-radius:30px;font-family:inherit;font-size:.9rem;background:#fff;}
+.search-box input:focus{outline:none;border-color:var(--red);}
+.search-box::before{content:'🔍';position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.85rem;}
+
+/* SITE CARDS */
+.site-group{margin-bottom:.5rem;}
+.site-group-header{background:var(--dark);color:#fff;padding:.6rem 1rem;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.site-group-name{font-weight:700;font-size:.95rem;}
+.site-group-actions{display:flex;gap:.4rem;}
+.sga-btn{background:rgba(255,255,255,.2);color:#fff;padding:.25rem .6rem;border-radius:12px;border:none;cursor:pointer;font-size:.75rem;font-family:inherit;text-decoration:none;display:inline-block;}
+.site-entry{background:#fff;padding:.85rem 1rem;}
+.site-entry:last-child{border-radius:0 0 12px 12px;box-shadow:0 4px 12px rgba(0,0,0,.06);}
+.site-entry:not(:last-child){border-bottom:1px solid var(--border);}
+.site-loc{font-size:.78rem;color:var(--muted);}
+.site-num{font-size:.72rem;color:var(--muted);}
+.site-bal-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:.4rem 0;}
+.site-bal{font-size:1rem;font-weight:800;}
+.site-bal.owe{color:var(--red);}
+.site-bal.ok{color:var(--green);}
+.site-acts{display:flex;gap:.4rem;flex-wrap:wrap;}
+.sa{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .3rem;border-radius:var(--rs);border:none;cursor:pointer;font-family:inherit;font-size:.65rem;font-weight:700;transition:all .2s;}
+.sa .si{font-size:1rem;}
+.sa-give{background:var(--red-bg);color:var(--red);}
+.sa-give:hover{background:var(--red);color:#fff;}
+.sa-return{background:var(--green-bg);color:var(--green);}
+.sa-return:hover{background:var(--green);color:#fff;}
+.sa-pay{background:var(--blue-bg);color:var(--blue);}
+.sa-pay:hover{background:var(--blue);color:#fff;}
+.sa-detail{background:var(--orange-bg);color:var(--orange);}
+.sa-detail:hover{background:var(--orange);color:#fff;}
+.sa-pdf{background:var(--purple-bg);color:var(--purple);}
+.sa-pdf:hover{background:var(--purple);color:#fff;}
+.sa-damage{background:#fdf0ef;color:#c0392b;border:1.5px dashed #c0392b;}
+
+/* CUSTOMER CARDS */
+.cust-card{background:#fff;border-radius:var(--r);padding:1rem;margin-bottom:.6rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.9rem;cursor:pointer;}
+.cust-avatar{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;}
+.cust-name{font-weight:700;font-size:.95rem;}
+.cust-addr{color:var(--muted);font-size:.78rem;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:.2rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700;}
+.badge-red{background:var(--red-bg);color:var(--red);}
+.badge-green{background:var(--green-bg);color:var(--green);}
+.badge-orange{background:var(--orange-bg);color:var(--orange);}
+
+/* FAB */
+.fab{position:fixed;bottom:5rem;right:1.2rem;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:none;font-size:1.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(192,57,43,.4);transition:all .2s;z-index:99;}
+.fab:hover{transform:scale(1.1);}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:24px 24px 0 0;padding:1.5rem;width:100%;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.modal-title{font-size:1.1rem;font-weight:800;color:var(--dark);}
+.modal-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--bg);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+
+/* PLATE TABLE */
+.plate-tbl{width:100%;border-collapse:collapse;margin-bottom:1rem;}
+.plate-tbl th{background:var(--bg);padding:.5rem .6rem;font-size:.72rem;font-weight:700;color:var(--muted);text-align:left;border-bottom:2px solid var(--border);}
+.plate-tbl td{padding:.6rem;border-bottom:1px solid var(--border);font-size:.85rem;}
+.plate-tbl input[type=number]{width:70px;padding:.3rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.85rem;text-align:center;}
+.plate-tbl input[type=number]:focus{outline:none;border-color:var(--red);}
+
+/* HISTORY */
+.hist-item{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--border);}
+.hist-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.hist-icon.give{background:var(--red-bg);}
+.hist-icon.return{background:var(--green-bg);}
+.hist-icon.payment{background:var(--blue-bg);}
+.hist-icon.damage{background:#fdf0ef;border:1.5px dashed var(--red);}
+.hist-detail{flex:1;}
+.hist-title{font-weight:600;font-size:.85rem;}
+.hist-sub{font-size:.75rem;color:var(--muted);margin-top:.15rem;}
+.hist-amt{font-weight:700;font-size:.9rem;}
+.hist-amt.pos{color:var(--red);}
+.hist-amt.neg{color:var(--green);}
+
+/* UTILS */
+.sec-title{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem;margin-top:1rem;}
+.divider{height:1px;background:var(--border);margin:.75rem 0;}
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.empty .ei{font-size:3rem;margin-bottom:.5rem;}
+.alert{padding:.75rem 1rem;border-radius:var(--rs);margin-bottom:1rem;font-size:.85rem;font-weight:600;}
+.alert-red{background:var(--red-bg);color:var(--red);border-left:3px solid var(--red);}
+.alert-green{background:var(--green-bg);color:var(--green);border-left:3px solid var(--green);}
+.alert-orange{background:var(--orange-bg);color:var(--orange);border-left:3px solid var(--orange);}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;font-size:.85rem;}
+.sum-row.total{font-weight:700;font-size:1rem;border-top:2px solid var(--border);margin-top:.25rem;padding-top:.75rem;}
+.fw7{font-weight:700;}
+.mt1{margin-top:.5rem;}
+.mb1{margin-bottom:.5rem;}
+.expiry-card{background:#fff;border-radius:var(--r);padding:1rem;margin-bottom:.8rem;box-shadow:var(--shadow);border-left:4px solid var(--orange);}
+.expiry-card.urgent{border-left-color:var(--red);}
+.site-info-line{font-size:.8rem;color:var(--muted);}
+
+/* MONTHLY SUMMARY */
+.month-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1rem;}
+.month-stat{background:#fff;border-radius:10px;padding:.75rem;text-align:center;box-shadow:var(--shadow);}
+.month-stat .mv{font-size:1.1rem;font-weight:800;}
+.month-stat .ml{font-size:.65rem;color:var(--muted);font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-logo">🏗️ पॅरिस</div>
+  <div class="login-sub">सेंट्रिंग प्लेट्स भाडे व्यवस्थापन</div>
+  <div class="login-card">
+    <h2>लॉग इन करा</h2>
+    <div class="fg">
+      <label>पासवर्ड</label>
+      <input type="password" id="pw" placeholder="पासवर्ड टाका" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div id="pw-err" style="color:var(--red);font-size:.82rem;margin-bottom:.75rem;display:none">चुकीचा पासवर्ड!</div>
+    <button class="btn btn-primary" onclick="doLogin()">लॉग इन ➜</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.75rem;color:var(--muted)">Demo पासवर्ड: <strong>paris123</strong></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar" id="topbar">
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="back-btn" id="back-btn" style="display:none" onclick="goBack()">←</button>
+      <span class="topbar-title" id="topbar-title">🏗️ पॅरिस प्लेट्स</span>
+    </div>
+    <div style="display:flex;gap:.5rem" id="topbar-acts">
+      <button class="topbar-btn" onclick="exportCSV()">📥 CSV</button>
+      <button class="topbar-btn" onclick="doLogout()">बाहेर</button>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div id="pg-dashboard" class="page active">
+    <div class="stats-row">
+      <div class="stat-card stat-blue"><div class="stat-icon">👥</div><div class="stat-value" id="st-c">0</div><div class="stat-label">ग्राहक</div></div>
+      <div class="stat-card stat-orange"><div class="stat-icon">🏗️</div><div class="stat-value" id="st-s">0</div><div class="stat-label">चालू साइट्स</div></div>
+      <div class="stat-card stat-red"><div class="stat-icon">💰</div><div class="stat-value" id="st-b">₹0</div><div class="stat-label">एकूण बाकी</div></div>
+      <div class="stat-card stat-green"><div class="stat-icon">📦</div><div class="stat-value" id="st-p">0</div><div class="stat-label">प्लेट्स बाहेर</div></div>
+    </div>
+    <div class="sec-title">📅 या महिन्याचे</div>
+    <div class="month-grid" id="month-summary"></div>
+    <div class="sec-title">⚠️ लवकर परत करणे आवश्यक</div>
+    <div id="expiry-list"></div>
+    <div class="sec-title">📋 अलीकडील व्यवहार</div>
+    <div id="recent-txns"></div>
+  </div>
+
+  <div id="pg-sites" class="page">
+    <div class="tabs">
+      <button class="tab active" id="tab-active" onclick="switchTab('active',this)">चालू साइट्स</button>
+      <button class="tab" id="tab-closed" onclick="switchTab('closed',this)">बंद साइट्स</button>
+    </div>
+    <div class="search-box"><input type="text" id="site-search" placeholder="ग्राहक, साइट शोधा..." oninput="renderSites()"></div>
+    <div id="sites-summary" style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem"></div>
+    <div id="sites-list"></div>
+  </div>
+
+  <div id="pg-customers" class="page">
+    <div class="search-box"><input type="text" id="cust-search" placeholder="नाव, पत्ता, मोबाइल..." oninput="renderCustomers()"></div>
+    <div id="customers-list"></div>
+  </div>
+
+  <div id="pg-reports" class="page">
+    <div class="sec-title">📊 अहवाल</div>
+    <div id="dues-age-list"></div>
+    <div class="sec-title">📥 डाउनलोड</div>
+    <div class="card" onclick="exportCSV()" style="cursor:pointer;display:flex;align-items:center;gap:.75rem">
+      <div style="font-size:1.5rem">📥</div>
+      <div><div class="fw7">संपूर्ण CSV</div><div style="font-size:.78rem;color:var(--muted)">सर्व व्यवहार Excel मध्ये</div></div>
+      <div style="margin-left:auto;color:var(--muted)">›</div>
+    </div>
+    <div class="card" onclick="exportMonthlyCSV()" style="cursor:pointer;display:flex;align-items:center;gap:.75rem">
+      <div style="font-size:1.5rem">📆</div>
+      <div><div class="fw7">मासिक CSV</div><div style="font-size:.78rem;color:var(--muted)">या महिन्याचे व्यवहार</div></div>
+      <div style="margin-left:auto;color:var(--muted)">›</div>
+    </div>
+    <div class="sec-title">💰 थकीत बाकी</div>
+    <div id="dues-list"></div>
+  </div>
+
+  <button class="fab" id="main-fab" onclick="showAddSiteModal()">＋</button>
+
+  <div class="bot-nav">
+    <button class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">🏠</span>मुख्यपृष्ठ</button>
+    <button class="nav-item" onclick="showPage('sites',this)"><span class="nav-icon">🏗️</span>साइट्स</button>
+    <button class="nav-item" onclick="showPage('customers',this)"><span class="nav-icon">👥</span>ग्राहक</button>
+    <button class="nav-item" onclick="showPage('reports',this)"><span class="nav-icon">📊</span>अहवाल</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Customer -->
+<div class="modal-overlay" id="m-cust">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">नवीन ग्राहक</div><button class="modal-close" onclick="closeM('m-cust')">✕</button></div>
+    <div class="fg"><label>पूर्ण नाव *</label><input type="text" id="c-name" placeholder="ग्राहकाचे नाव"></div>
+    <div class="fg"><label>पत्ता</label><input type="text" id="c-addr" placeholder="घराचा पत्ता"></div>
+    <div class="fg"><label>मोबाइल</label><input type="tel" id="c-phone" placeholder="मोबाइल नंबर"></div>
+    <button class="btn btn-primary" onclick="saveCustomer()">जतन करा</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Site -->
+<div class="modal-overlay" id="m-site">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">नवीन साइट / वाटप</div><button class="modal-close" onclick="closeM('m-site')">✕</button></div>
+    <div class="fg">
+      <label>ग्राहक *</label>
+      <select id="s-cust"><option value="">-- ग्राहक निवडा --</option></select>
+    </div>
+    <div style="text-align:right;margin-top:-.5rem;margin-bottom:.75rem">
+      <button class="btn btn-outline btn-sm" onclick="closeM('m-site');openM('m-cust')">+ नवीन ग्राहक</button>
+    </div>
+    <div class="fg"><label>साइट पत्ता *</label><input type="text" id="s-addr" placeholder="साइटचा पत्ता"></div>
+    <div class="fg"><label>सुरुवात तारीख *</label><input type="date" id="s-date"></div>
+    <div class="fg"><label>शेवट तारीख (पर्यायी)</label><input type="date" id="s-enddate"></div>
+    <div class="fg"><label>आगाऊ रक्कम (₹)</label><input type="text" inputmode="decimal" id="s-adv" placeholder="0"></div>
+    <div class="fg"><label>वाहतूक खर्च (₹)</label><input type="text" inputmode="decimal" id="s-transport" placeholder="0"></div>
+    <div class="fg"><label>सुरक्षा ठेव (₹)</label><input type="text" inputmode="decimal" id="s-deposit" placeholder="0"></div>
+    <div class="sec-title">प्लेट्स वाटप (साइझ / नग / दर)</div>
+    <div id="plate-rows"></div>
+    <button class="btn btn-outline btn-sm mb1" onclick="addPlateRow('plate-rows',false)">+ ओळ जोडा</button>
+    <div class="divider"></div>
+    <button class="btn btn-primary" onclick="saveSite()">साइट सुरू करा ✓</button>
+  </div>
+</div>
+
+<!-- MODAL: Give Plates -->
+<div class="modal-overlay" id="m-give">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">📤 प्लेट्स द्या</div><button class="modal-close" onclick="closeM('m-give')">✕</button></div>
+    <div class="alert alert-red" id="give-info"></div>
+    <div class="fg"><label>तारीख</label><input type="date" id="give-date" oninput="calcGiveCost()"></div>
+    <div class="fg"><label>अपेक्षित परत तारीख</label><input type="date" id="give-expected-return" oninput="calcGiveCost()"></div>
+    <div id="give-date-warn" style="display:none;color:var(--red);font-size:.78rem;margin-bottom:.5rem;font-weight:600"></div>
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:.5rem">सध्या बाहेर: <span id="give-cur-plates"></span></div>
+    <div id="give-rows"></div>
+    <button class="btn btn-outline btn-sm mb1" onclick="addPlateRow('give-rows',false);calcGiveCost()">+ ओळ जोडा</button>
+    <div id="give-cost-preview" style="display:none;background:var(--orange-bg);border:1.5px solid var(--orange);border-radius:var(--rs);padding:.75rem;margin-bottom:.75rem;font-size:.85rem"></div>
+    <button class="btn btn-primary" onclick="saveGive()">प्लेट्स द्या ✓</button>
+  </div>
+</div>
+
+<!-- MODAL: Return Plates -->
+<div class="modal-overlay" id="m-return">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">📥 प्लेट्स परत</div><button class="modal-close" onclick="closeM('m-return')">✕</button></div>
+    <div class="alert alert-green" id="return-info"></div>
+    <div class="fg"><label>परत तारीख</label><input type="date" id="return-date" oninput="calcReturnRent()"></div>
+    <div id="return-rows"></div>
+    <button class="btn btn-outline btn-sm mb1" onclick="addPlateRow('return-rows',true)">+ ओळ जोडा</button>
+    <div class="sec-title">भाडे हिशोब</div>
+    <div id="rent-calc"></div>
+    <button class="btn btn-primary" onclick="saveReturn()">परत घ्या ✓</button>
+  </div>
+</div>
+
+<!-- MODAL: Payment -->
+<div class="modal-overlay" id="m-pay">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">💵 पेमेंट घ्या</div><button class="modal-close" onclick="closeM('m-pay')">✕</button></div>
+    <div class="alert alert-orange" id="pay-info"></div>
+    <div class="fg"><label>तारीख</label><input type="date" id="pay-date"></div>
+    <div class="fg"><label>रक्कम (₹) *</label><input type="text" inputmode="decimal" id="pay-amt" placeholder="0"></div>
+    <div class="fg"><label>कसे मिळाले</label>
+      <select id="pay-mode">
+        <option value="रोख">रोख (Cash)</option>
+        <option value="UPI">UPI / PhonePe / GPay</option>
+        <option value="चेक">चेक</option>
+        <option value="बँक ट्रान्सफर">बँक ट्रान्सफर</option>
+      </select>
+    </div>
+    <div class="fg"><label>टीप (पर्यायी)</label><input type="text" id="pay-note" placeholder=""></div>
+    <button class="btn btn-primary" onclick="savePayment()">जमा करा ✓</button>
+  </div>
+</div>
+
+<!-- MODAL: Damage -->
+<div class="modal-overlay" id="m-damage">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">⚠️ नुकसान / तुटलेल्या प्लेट्स</div><button class="modal-close" onclick="closeM('m-damage')">✕</button></div>
+    <div class="alert alert-red" id="damage-info"></div>
+    <div class="fg"><label>तारीख</label><input type="date" id="damage-date"></div>
+    <div class="fg"><label>किती प्लेट्स तुटल्या / हरवल्या</label><input type="text" inputmode="numeric" id="damage-qty" placeholder="नग"></div>
+    <div class="fg"><label>प्रति प्लेट नुकसान रक्कम (₹)</label><input type="text" inputmode="decimal" id="damage-rate" placeholder="उदा. 500"></div>
+    <div class="fg"><label>साइझ</label><input type="text" id="damage-sz" placeholder="उदा. 3'x2'"></div>
+    <div class="fg"><label>टीप</label><input type="text" id="damage-note" placeholder=""></div>
+    <div id="damage-total" style="background:var(--red-bg);color:var(--red);padding:.75rem;border-radius:var(--rs);margin-bottom:1rem;font-weight:700;display:none"></div>
+    <button class="btn btn-primary" onclick="saveDamage()">नुकसान नोंद करा ✓</button>
+  </div>
+</div>
+
+<!-- MODAL: Site Detail -->
+<div class="modal-overlay" id="m-detail">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="detail-title">साइट तपशील</div>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <button class="btn btn-primary btn-sm" onclick="downloadReceipt()" style="padding:.4rem .75rem;font-size:.8rem">📄 पावती</button>
+        <button class="modal-close" onclick="closeM('m-detail')">✕</button>
+      </div>
+    </div>
+    <div id="detail-body"></div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="downloadReceipt()">📄 पावती डाउनलोड</button>
+      <button class="btn btn-outline btn-sm" onclick="shareReceipt()">📤 शेअर</button>
+      <button class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red)" onclick="closeSiteAction()">साइट बंद करा</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+var DB = {
+  customers: [],
+  sites: [],
+  transactions: [],
+  plateSizes: ["3'x2'","3'x9\"","3'x12\"","3'x14\"","3'x18\""],
+  nextId: 1
+};
+var PASS = 'paris123';
+var activeSiteId = null;
+var detailSiteId = null;
+var siteTabFilter = 'active';
+
+function loadDB() {
+  var d = localStorage.getItem('paris_v3');
+  if (d) { try { DB = JSON.parse(d); } catch(e){} }
+}
+function saveDB() { localStorage.setItem('paris_v3', JSON.stringify(DB)); }
+function nid() { return DB.nextId++; }
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function doLogin() {
+  if (document.getElementById('pw').value === PASS) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    document.getElementById('app').style.flexDirection = 'column';
+    loadDB();
+    renderAll();
+  } else {
+    document.getElementById('pw-err').style.display = 'block';
+  }
+}
+function doLogout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('pw').value = '';
+  document.getElementById('pw-err').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showPage(page, el) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  document.getElementById('pg-'+page).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('topbar-title').textContent = '🏗️ पॅरिस प्लेट्स';
+  document.getElementById('main-fab').style.display = 'flex';
+  if (page === 'dashboard') { renderDashboard(); document.getElementById('main-fab').onclick = function(){ showAddSiteModal(); }; }
+  else if (page === 'sites') { renderSites(); document.getElementById('main-fab').onclick = function(){ showAddSiteModal(); }; }
+  else if (page === 'customers') { renderCustomers(); document.getElementById('main-fab').onclick = function(){ openM('m-cust'); }; }
+  else if (page === 'reports') { renderReports(); document.getElementById('main-fab').style.display = 'none'; }
+}
+function goBack() { showPage('sites', document.querySelector('.nav-item:nth-child(2)')); }
+function renderAll() { renderDashboard(); renderSites(); renderCustomers(); renderReports(); }
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+function gs(id) { return DB.sites.find(function(s){ return s.id===id; }); }
+function gc(id) { return DB.customers.find(function(c){ return c.id===id; }); }
+function today() {
+  var d = new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+function fd(s) {
+  if (!s) return '';
+  var p = s.split('-');
+  return p[2]+'/'+p[1]+'/'+p[0];
+}
+function daysBetween(a, b) {
+  return Math.max(1, Math.ceil((new Date(b)-new Date(a))/86400000));
+}
+
+function plateMap(siteId) {
+  var map = {};
+  DB.transactions.forEach(function(t){
+    if (t.siteId !== siteId) return;
+    if (t.type === 'give') {
+      Object.keys(t.plates||{}).forEach(function(sz){ map[sz] = (map[sz]||0) + (t.plates[sz]||0); });
+    } else if (t.type === 'return') {
+      Object.keys(t.plates||{}).forEach(function(sz){ map[sz] = (map[sz]||0) - (t.plates[sz]||0); });
+    } else if (t.type === 'damage') {
+      // damage removes plates from circulation too
+      map[t.sz] = (map[t.sz]||0) - (t.qty||0);
+    }
+  });
+  return map;
+}
+function totalPlatesOut(siteId) {
+  var m = plateMap(siteId);
+  return Object.values(m).reduce(function(a,b){ return a+Math.max(0,b); }, 0);
+}
+
+// ─────────────────────────────────────────────────────────────
+// CORE RENT ENGINE — FIFO batch tracking per size
+// Merges same-date same-size gives to avoid duplicate rows.
+// Returns {runningRent, breakdown:[{sz,qty,rate,days,from,rent}]}
+// ─────────────────────────────────────────────────────────────
+function calcRunningRent(siteId, endDate) {
+  var s = gs(siteId);
+  if (!s) return { runningRent: 0, breakdown: [] };
+
+  var txns = DB.transactions.filter(function(t){ return t.siteId===siteId; })
+    .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
+
+  // Build give batches per size — MERGE same date+size into one batch
+  var batches = {}; // sz -> [{date, qty, remaining}]
+  txns.forEach(function(t){
+    if (t.type==='give') {
+      Object.keys(t.plates||{}).forEach(function(sz){
+        var q = t.plates[sz]||0; if(!q) return;
+        if (!batches[sz]) batches[sz] = [];
+        // Check if a batch for this exact date already exists → merge
+        var existing = batches[sz].filter(function(b){ return b.date === t.date; })[0];
+        if (existing) {
+          existing.qty += q;
+          existing.remaining += q;
+        } else {
+          batches[sz].push({ date: t.date, qty: q, remaining: q });
+        }
+      });
+    } else if (t.type==='return') {
+      Object.keys(t.plates||{}).forEach(function(sz){
+        var toReturn = t.plates[sz]||0;
+        (batches[sz]||[]).forEach(function(b){
+          if (toReturn <= 0) return;
+          var consume = Math.min(b.remaining, toReturn);
+          b.remaining -= consume;
+          toReturn -= consume;
+        });
+      });
+    } else if (t.type==='damage' && t.sz) {
+      var toConsume = t.qty||0;
+      (batches[t.sz]||[]).forEach(function(b){
+        if (toConsume <= 0) return;
+        var consume = Math.min(b.remaining, toConsume);
+        b.remaining -= consume;
+        toConsume -= consume;
+      });
+    }
+  });
+
+  // Calculate rent on remaining qty — skip fully-consumed batches
+  var runningRent = 0;
+  var breakdown = [];
+  Object.keys(batches).forEach(function(sz){
+    var rate = getRate(s, sz);
+    batches[sz].forEach(function(b){
+      if (b.remaining <= 0) return;
+      var d = daysBetween(b.date, endDate);
+      var rent = b.remaining * rate * d;
+      runningRent += rent;
+      breakdown.push({ sz: sz, qty: b.remaining, rate: rate, days: d, from: b.date, rent: rent });
+    });
+  });
+
+  return { runningRent: runningRent, breakdown: breakdown };
+}
+
+// UNIFIED balance function — used everywhere including receipt
+function siteBalance(siteId) {
+  var s = gs(siteId);
+  if (!s) return 0;
+  var endDate = s.endDate || today();
+
+  var running = calcRunningRent(siteId, endDate);
+
+  // Rent already billed on returned plates
+  var billedRent = 0;
+  DB.transactions.forEach(function(t){
+    if (t.siteId===siteId && t.type==='return') billedRent += t.rentAmount||0;
+  });
+
+  // Damage charges
+  var damageAmt = 0;
+  DB.transactions.forEach(function(t){
+    if (t.siteId===siteId && t.type==='damage') damageAmt += t.amount||0;
+  });
+
+  var totalRent = running.runningRent + billedRent + damageAmt;
+
+  // Total paid
+  var paid = 0;
+  DB.transactions.forEach(function(t){
+    if (t.siteId===siteId && t.type==='payment') paid += t.amount||0;
+  });
+
+  var transport = s.transport || 0;
+  return (totalRent + transport) - paid;
+}
+
+function getRate(s, sz) { return (s.rates&&s.rates[sz]) || 2; }
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function renderDashboard() {
+  var active = DB.sites.filter(function(s){ return s.status==='active'; });
+  var totalBal = 0, totalPlates = 0;
+  active.forEach(function(s){ totalBal+=siteBalance(s.id); totalPlates+=totalPlatesOut(s.id); });
+  document.getElementById('st-c').textContent = DB.customers.length;
+  document.getElementById('st-s').textContent = active.length;
+  document.getElementById('st-b').textContent = '₹'+Math.abs(Math.round(totalBal)).toLocaleString();
+  document.getElementById('st-p').textContent = totalPlates;
+
+  // Monthly summary
+  var now = new Date();
+  var month = now.getFullYear()+'-'+pad(now.getMonth()+1);
+  var mPayments = 0, mGiven = 0, mReturned = 0;
+  DB.transactions.forEach(function(t){
+    if (!t.date||!t.date.startsWith(month)) return;
+    if (t.type==='payment') mPayments += t.amount||0;
+    else if (t.type==='give') Object.values(t.plates||{}).forEach(function(v){ mGiven+=v; });
+    else if (t.type==='return') Object.values(t.plates||{}).forEach(function(v){ mReturned+=v; });
+  });
+  var monthNames = ['जाने','फेब्रु','मार्च','एप्रि','मे','जून','जुलै','ऑग','सप्टे','ऑक्टो','नोव्हे','डिसे'];
+  var mLabel = monthNames[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('month-summary').innerHTML =
+    '<div class="month-stat"><div class="mv" style="color:var(--blue)">'+mGiven+'</div><div class="ml">दिलेल्या</div></div>'+
+    '<div class="month-stat"><div class="mv" style="color:var(--green)">'+mReturned+'</div><div class="ml">परत आल्या</div></div>'+
+    '<div class="month-stat"><div class="mv" style="color:var(--red)">₹'+Math.round(mPayments).toLocaleString()+'</div><div class="ml">जमा ('+mLabel+')</div></div>';
+
+  // Expiry
+  var overdue = active.filter(function(s){ return (now-new Date(s.startDate))/86400000 > 30; });
+  var el = document.getElementById('expiry-list');
+  if (overdue.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="ei">✅</div><p>सर्व साइट्स ठीक आहेत</p></div>';
+  } else {
+    var html = '';
+    overdue.forEach(function(s){
+      var c = gc(s.customerId);
+      var days = Math.floor((now-new Date(s.startDate))/86400000);
+      var bal = Math.round(siteBalance(s.id));
+      var plates = totalPlatesOut(s.id);
+      var urgent = days > 60;
+      html += '<div class="expiry-card'+(urgent?' urgent':'')+'">';
+      html += '<div style="display:flex;justify-content:space-between;align-items:flex-start">';
+      html += '<div><div class="fw7">'+(c?c.name:'?')+'</div><div class="site-info-line">'+s.siteAddress+'</div>';
+      if (s.followUpNote) html += '<div style="font-size:.72rem;color:var(--blue);margin-top:.2rem">📝 '+s.followUpNote+'</div>';
+      html += '</div>';
+      html += '<div class="badge badge-'+(urgent?'red':'orange')+'">'+days+' दिवस</div></div>';
+      html += '<div style="display:flex;gap:1rem;margin-top:.5rem;font-size:.8rem">';
+      html += '<span>📦 '+plates+' प्लेट्स</span>';
+      html += '<span>💰 ₹'+Math.abs(bal).toLocaleString()+' बाकी</span>';
+      html += '</div></div>';
+    });
+    el.innerHTML = html;
+  }
+
+  // Recent transactions
+  var recent = DB.transactions.slice().sort(function(a,b){ return new Date(b.date)-new Date(a.date); }).slice(0,8);
+  var rtEl = document.getElementById('recent-txns');
+  if (recent.length === 0) {
+    rtEl.innerHTML = '<div class="empty"><div class="ei">📝</div><p>अद्याप कोणतेही व्यवहार नाहीत</p></div>';
+    return;
+  }
+  var rhtml = '<div class="card">';
+  recent.forEach(function(t){
+    var s = gs(t.siteId); var c = s?gc(s.customerId):null;
+    var icon = t.type==='give'?'📤':t.type==='return'?'📥':t.type==='damage'?'⚠️':'💵';
+    var label = t.type==='give'?'प्लेट्स दिल्या':t.type==='return'?'प्लेट्स परत':t.type==='damage'?'नुकसान':'पेमेंट';
+    var amtStr = t.type==='payment'?'-₹'+t.amount:t.type==='damage'?'₹'+t.amount:(t.type==='return'&&t.rentAmount?'₹'+t.rentAmount:'');
+    var cls = t.type==='payment'?'neg':'pos';
+    rhtml += '<div class="hist-item"><div class="hist-icon '+t.type+'">'+icon+'</div>';
+    rhtml += '<div class="hist-detail"><div class="hist-title">'+(c?c.name:'?')+' — '+(s?s.siteAddress:'?')+'</div>';
+    rhtml += '<div class="hist-sub">'+fd(t.date)+' · '+label+'</div></div>';
+    rhtml += '<div class="hist-amt '+cls+'">'+amtStr+'</div></div>';
+  });
+  rhtml += '</div>';
+  rtEl.innerHTML = rhtml;
+}
+
+// ═══════════════════════════════════════════
+// SITES
+// ═══════════════════════════════════════════
+function switchTab(tab, el) {
+  siteTabFilter = tab;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  el.classList.add('active');
+  renderSites();
+}
+function renderSites() {
+  var q = (document.getElementById('site-search')||{value:''}).value.toLowerCase();
+  var sites = DB.sites.filter(function(s){
+    if (siteTabFilter==='active' && s.status!=='active') return false;
+    if (siteTabFilter==='closed' && s.status!=='closed') return false;
+    if (!q) return true;
+    var c = gc(s.customerId);
+    return (c&&c.name.toLowerCase().includes(q)) || s.siteAddress.toLowerCase().includes(q);
+  });
+
+  var totalBal = 0;
+  sites.forEach(function(s){ totalBal+=siteBalance(s.id); });
+  var sumEl = document.getElementById('sites-summary');
+  if (sumEl) sumEl.innerHTML = sites.length+' साइट्स · एकूण बाकी <strong style="color:var(--red)">₹'+Math.abs(Math.round(totalBal)).toLocaleString()+'</strong>';
+
+  var listEl = document.getElementById('sites-list');
+  if (sites.length===0) { listEl.innerHTML = '<div class="empty"><div class="ei">🏗️</div><p>कोणत्याही साइट्स नाहीत</p></div>'; return; }
+
+  // Group by customer
+  var groups = {};
+  sites.forEach(function(s){
+    var cid = s.customerId;
+    if (!groups[cid]) groups[cid] = [];
+    groups[cid].push(s);
+  });
+
+  var html = '';
+  Object.keys(groups).forEach(function(cid){
+    var c = gc(parseInt(cid));
+    var cSites = groups[cid];
+    html += '<div class="site-group">';
+    html += '<div class="site-group-header">';
+    html += '<span class="site-group-name">'+(c?c.name:'?')+'</span>';
+    html += '<div class="site-group-actions">';
+    if (c&&c.phone) html += '<a href="tel:'+c.phone+'" class="sga-btn">📞</a>';
+    html += '<button class="sga-btn" onclick="showAddSiteModal('+cid+')">नवीन साइट</button>';
+    html += '</div></div>';
+    cSites.forEach(function(s, idx){
+      var isLast = idx===cSites.length-1;
+      var bal = Math.round(siteBalance(s.id));
+      var plates = totalPlatesOut(s.id);
+      var lastTx = DB.transactions.filter(function(t){ return t.siteId===s.id; }).sort(function(a,b){ return new Date(b.date)-new Date(a.date); })[0];
+      var balClass = bal > 0 ? 'owe' : 'ok';
+      var balText = bal===0?'बाकी नाही':(bal>0?'₹'+bal.toLocaleString()+' बाकी':'₹'+Math.abs(bal).toLocaleString()+' जमा');
+
+      html += '<div class="site-entry'+(isLast?' last':'')+ '">';
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem">';
+      html += '<div><div class="site-loc">🏗️ '+s.siteAddress+'</div>';
+      html += '<div class="site-num">#'+s.id+' · '+fd(s.startDate)+(s.endDate?' → '+fd(s.endDate):'')+'</div></div>';
+      if (s.followUpNote) html += '<div style="font-size:.68rem;color:var(--blue);max-width:100px;text-align:right">'+s.followUpNote+'</div>';
+      html += '</div>';
+      html += '<div class="site-bal-row">';
+      html += '<div class="site-info-line">📦 '+plates+' प्लेट्स'+(lastTx?' · '+fd(lastTx.date):'')+'</div>';
+      html += '<div class="site-bal '+balClass+'">'+balText+'</div>';
+      html += '</div>';
+      html += '<div class="site-acts">';
+      html += '<button class="sa sa-give" onclick="showGive('+s.id+')"><span class="si">📤</span>द्या</button>';
+      html += '<button class="sa sa-return" onclick="showReturn('+s.id+')"><span class="si">📥</span>परत</button>';
+      html += '<button class="sa sa-pay" onclick="showPay('+s.id+')"><span class="si">💵</span>पेमेंट</button>';
+      html += '<button class="sa sa-detail" onclick="showDetail('+s.id+')"><span class="si">📋</span>तपशील</button>';
+      html += '<button class="sa sa-pdf" onclick="detailSiteId='+s.id+';downloadReceipt()"><span class="si">📄</span>पावती</button>';
+      html += '<button class="sa sa-damage" onclick="showDamage('+s.id+')"><span class="si">⚠️</span>नुकसान</button>';
+      html += '</div></div>';
+    });
+    html += '</div>';
+  });
+  listEl.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// CUSTOMERS
+// ═══════════════════════════════════════════
+function renderCustomers() {
+  var q = (document.getElementById('cust-search')||{value:''}).value.toLowerCase();
+  var custs = DB.customers.filter(function(c){
+    if (!q) return true;
+    return c.name.toLowerCase().includes(q)||(c.address&&c.address.toLowerCase().includes(q))||(c.phone&&c.phone.includes(q));
+  });
+  var el = document.getElementById('customers-list');
+  if (custs.length===0) { el.innerHTML = '<div class="empty"><div class="ei">👥</div><p>कोणतेही ग्राहक सापडले नाहीत</p></div>'; return; }
+  var html = '';
+  custs.forEach(function(c){
+    var activeSites = DB.sites.filter(function(s){ return s.customerId===c.id&&s.status==='active'; });
+    var totalBal = 0;
+    activeSites.forEach(function(s){ totalBal += siteBalance(s.id); });
+    html += '<div class="cust-card" onclick="filterSitesByCustomer('+c.id+')">';
+    html += '<div class="cust-avatar">'+c.name.charAt(0).toUpperCase()+'</div>';
+    html += '<div style="flex:1"><div class="cust-name">'+c.name+'</div><div class="cust-addr">'+(c.address||'')+'</div>';
+    if (c.phone) html += '<div style="font-size:.72rem;color:var(--blue)">📞 '+c.phone+'</div>';
+    html += '</div>';
+    html += '<div style="text-align:right">';
+    if (activeSites.length>0) html += '<div class="badge badge-orange" style="margin-bottom:.3rem">'+activeSites.length+' साइट</div>';
+    if (totalBal>0) html += '<div style="font-size:.8rem;font-weight:800;color:var(--red)">₹'+Math.round(totalBal).toLocaleString()+'</div>';
+    html += '</div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+function filterSitesByCustomer(cid) {
+  var c = gc(cid);
+  siteTabFilter = 'active';
+  document.getElementById('tab-active').classList.add('active');
+  document.getElementById('tab-closed').classList.remove('active');
+  showPage('sites', document.querySelector('.nav-item:nth-child(2)'));
+  document.getElementById('site-search').value = c?c.name:'';
+  renderSites();
+}
+
+// ═══════════════════════════════════════════
+// ADD CUSTOMER
+// ═══════════════════════════════════════════
+function saveCustomer() {
+  var name = document.getElementById('c-name').value.trim();
+  if (!name) { alert('नाव आवश्यक आहे'); return; }
+  var c = { id: nid(), name: name, address: document.getElementById('c-addr').value.trim(), phone: document.getElementById('c-phone').value.trim() };
+  DB.customers.push(c);
+  saveDB();
+  closeM('m-cust');
+  document.getElementById('c-name').value='';
+  document.getElementById('c-addr').value='';
+  document.getElementById('c-phone').value='';
+  refreshCustSelect();
+  renderCustomers();
+}
+
+// ═══════════════════════════════════════════
+// PLATE ROWS UI
+// ═══════════════════════════════════════════
+function addPlateRow(containerId, isReturn) {
+  var container = document.getElementById(containerId);
+  var row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:.4rem;align-items:center;margin-bottom:.5rem';
+
+  var szOptions = DB.plateSizes.map(function(sz){
+    return '<option value="'+sz+'">'+sz+'</option>';
+  }).join('');
+
+  row.innerHTML = '<select class="pr-sz" style="flex:1.2;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.85rem">'
+    +'<option value="">साइझ</option>'+szOptions
+    +'<option value="custom">इतर...</option>'
+    +'</select>'
+    +'<input type="text" inputmode="numeric" value="" placeholder="नग" class="pr-qty" style="flex:.7;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.88rem;text-align:center"'
+    +(isReturn?' oninput="calcReturnRent()"':'')+' >'
+    +(isReturn?'':('<input type="text" inputmode="decimal" value="2" placeholder="₹/दि" class="pr-rate" style="flex:.6;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.88rem;text-align:center">'))
+    +'<button onclick="this.parentNode.remove()'+(isReturn?';calcReturnRent()':'')+'" style="background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:.5rem .6rem;cursor:pointer;font-size:.9rem;flex-shrink:0">✕</button>';
+
+  // Handle custom size option
+  row.querySelector('.pr-sz').addEventListener('change', function(){
+    if (this.value === 'custom') {
+      var custom = prompt('साइझ टाका (उदा. 4\'x2\'):');
+      if (custom) {
+        this.innerHTML += '<option value="'+custom+'" selected>'+custom+'</option>';
+        this.value = custom;
+      } else {
+        this.value = '';
+      }
+    }
+  });
+
+  container.appendChild(row);
+}
+
+function initPlateRows(containerId, isReturn, prefillSizes) {
+  var container = document.getElementById(containerId);
+  container.innerHTML = '';
+  if (prefillSizes && prefillSizes.length > 0) {
+    prefillSizes.forEach(function(item){
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.4rem;align-items:center;margin-bottom:.5rem';
+      var szOptions = DB.plateSizes.map(function(sz){
+        return '<option value="'+sz+'"'+(sz===item.sz?' selected':'')+'>'+sz+'</option>';
+      }).join('');
+      // Add custom size if not in default list
+      if (item.sz && DB.plateSizes.indexOf(item.sz) < 0) {
+        szOptions += '<option value="'+item.sz+'" selected>'+item.sz+'</option>';
+      }
+      row.innerHTML = '<select class="pr-sz" style="flex:1.2;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.85rem">'
+        +'<option value="">साइझ</option>'+szOptions
+        +'<option value="custom">इतर...</option></select>'
+        +'<input type="text" inputmode="numeric" value="'+(item.qty||'')+'" placeholder="नग" class="pr-qty" style="flex:.7;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.88rem;text-align:center"'
+        +(isReturn?' oninput="calcReturnRent()"':'')+' >'
+        +(isReturn?'<span style="font-size:.72rem;color:var(--muted);white-space:nowrap;flex:.5;text-align:center">बाहेर:<br><b>'+item.out+'</b></span>':('<input type="text" inputmode="decimal" value="'+(item.rate||2)+'" placeholder="₹/दि" class="pr-rate" style="flex:.6;padding:.5rem .4rem;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:.88rem;text-align:center">'))
+        +'<button onclick="this.parentNode.remove()'+(isReturn?';calcReturnRent()':'')+'" style="background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:.5rem .6rem;cursor:pointer;font-size:.9rem;flex-shrink:0">✕</button>';
+      container.appendChild(row);
+    });
+  } else {
+    addPlateRow(containerId, isReturn);
+  }
+}
+
+function readPlateRows(containerId) {
+  var result = {};
+  document.getElementById(containerId).querySelectorAll('div').forEach(function(row){
+    var szEl = row.querySelector('.pr-sz');
+    var qtyEl = row.querySelector('.pr-qty');
+    if (!szEl || !qtyEl) return;
+    var sz = szEl.value.trim();
+    var qty = parseInt(qtyEl.value)||0;
+    if (sz && qty > 0 && sz !== 'custom') result[sz] = (result[sz]||0) + qty;
+  });
+  return result;
+}
+
+function readRateRows(containerId) {
+  var result = {};
+  document.getElementById(containerId).querySelectorAll('div').forEach(function(row){
+    var szEl = row.querySelector('.pr-sz');
+    var rateEl = row.querySelector('.pr-rate');
+    if (!szEl || !rateEl) return;
+    var sz = szEl.value.trim();
+    var rate = parseFloat(rateEl.value)||2;
+    if (sz && sz !== 'custom') result[sz] = rate;
+  });
+  return result;
+}
+
+// ═══════════════════════════════════════════
+// ADD SITE
+// ═══════════════════════════════════════════
+function showAddSiteModal(cid) {
+  refreshCustSelect();
+  if (cid) {
+    document.getElementById('s-cust').value = cid;
+    // Auto-fill rates from last site
+    var lastSite = DB.sites.filter(function(s){ return s.customerId===parseInt(cid); })
+      .sort(function(a,b){ return b.id-a.id; })[0];
+    if (lastSite && lastSite.rates) {
+      // Will use these rates when prefilling plate rows below
+      window._lastRates = lastSite.rates;
+    }
+  }
+  document.getElementById('s-date').value = today();
+  document.getElementById('s-enddate').value = '';
+  document.getElementById('s-adv').value = '';
+  document.getElementById('s-transport').value = '';
+  document.getElementById('s-deposit').value = '';
+  // Start with one row, prefilled with previous rates if available
+  var container = document.getElementById('plate-rows');
+  container.innerHTML = '';
+  addPlateRow('plate-rows', false);
+  window._lastRates = null;
+  openM('m-site');
+}
+function refreshCustSelect() {
+  var sel = document.getElementById('s-cust');
+  var cur = sel.value;
+  var html = '<option value="">-- ग्राहक निवडा --</option>';
+  DB.customers.forEach(function(c){ html += '<option value="'+c.id+'">'+c.name+'</option>'; });
+  sel.innerHTML = html;
+  if (cur) sel.value = cur;
+}
+function saveSite() {
+  var cid = parseInt(document.getElementById('s-cust').value);
+  var addr = document.getElementById('s-addr').value.trim();
+  var date = document.getElementById('s-date').value;
+  var endDateVal = document.getElementById('s-enddate').value || '';
+  var adv = parseFloat(document.getElementById('s-adv').value)||0;
+  var transport = parseFloat(document.getElementById('s-transport').value)||0;
+  var deposit = parseFloat(document.getElementById('s-deposit').value)||0;
+  if (!cid) { alert('ग्राहक निवडा'); return; }
+  if (!addr) { alert('साइट पत्ता टाका'); return; }
+  var plates = readPlateRows('plate-rows');
+  var rates  = readRateRows('plate-rows');
+  var site = { id: nid(), customerId: cid, siteAddress: addr, startDate: date, status: 'active', plates: plates, rates: rates, advance: adv, transport: transport, deposit: deposit };
+  if (endDateVal) site.endDate = endDateVal;
+  DB.sites.push(site);
+  if (Object.keys(plates).length > 0)
+    DB.transactions.push({ id: nid(), siteId: site.id, type: 'give', date: date, plates: Object.assign({}, plates) });
+  if (adv > 0)
+    DB.transactions.push({ id: nid(), siteId: site.id, type: 'payment', date: date, amount: adv, note: 'आगाऊ' });
+  if (deposit > 0)
+    DB.transactions.push({ id: nid(), siteId: site.id, type: 'payment', date: date, amount: deposit, note: 'सुरक्षा ठेव' });
+  saveDB();
+  closeM('m-site');
+  renderSites();
+  renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// GIVE PLATES
+// ═══════════════════════════════════════════
+function showGive(siteId) {
+  activeSiteId = siteId;
+  var s = gs(siteId); var c = gc(s.customerId);
+  document.getElementById('give-info').textContent = (c?c.name:'?')+' — '+s.siteAddress;
+  document.getElementById('give-date').value = today();
+  document.getElementById('give-expected-return').value = s.endDate || '';
+  document.getElementById('give-cost-preview').style.display = 'none';
+  document.getElementById('give-date-warn').style.display = 'none';
+  // Set max date = site endDate if set
+  if (s.endDate) {
+    document.getElementById('give-date').max = s.endDate;
+    document.getElementById('give-expected-return').max = s.endDate;
+  } else {
+    document.getElementById('give-date').removeAttribute('max');
+    document.getElementById('give-expected-return').removeAttribute('max');
+  }
+  var cur = plateMap(siteId);
+  var curStr = Object.keys(cur).filter(function(sz){ return cur[sz]>0; }).map(function(sz){ return sz+': '+cur[sz]; }).join(', ');
+  document.getElementById('give-cur-plates').textContent = curStr || 'काहीच नाही';
+  var prefill = Object.keys(cur).filter(function(sz){ return cur[sz]>0; }).map(function(sz){ return {sz:sz, qty:'', rate:getRate(s,sz)}; });
+  initPlateRows('give-rows', false, prefill.length ? prefill : null);
+  calcGiveCost();
+  openM('m-give');
+}
+
+function calcGiveCost() {
+  var s = gs(activeSiteId);
+  if (!s) return;
+  var giveDate = document.getElementById('give-date').value;
+  var returnDate = document.getElementById('give-expected-return').value;
+  var warnEl = document.getElementById('give-date-warn');
+  var previewEl = document.getElementById('give-cost-preview');
+
+  // Warn if give date is after site endDate
+  if (s.endDate && giveDate && giveDate > s.endDate) {
+    warnEl.textContent = '⚠️ तारीख साइट बंद तारखेपेक्षा ('+ fd(s.endDate) +') जास्त आहे!';
+    warnEl.style.display = 'block';
+  } else {
+    warnEl.style.display = 'none';
+  }
+
+  if (!returnDate || !giveDate) { previewEl.style.display='none'; return; }
+  var d = Math.max(1, Math.ceil((new Date(returnDate)-new Date(giveDate))/86400000));
+  if (d <= 0) { previewEl.style.display='none'; return; }
+
+  var total = 0; var lines = '';
+  document.getElementById('give-rows').querySelectorAll('div').forEach(function(row){
+    var szEl=row.querySelector('.pr-sz'); var qtyEl=row.querySelector('.pr-qty'); var rateEl=row.querySelector('.pr-rate');
+    if (!szEl||!qtyEl) return;
+    var sz=szEl.value.trim(); var qty=parseInt(qtyEl.value)||0;
+    if (!sz||qty<=0||sz==='custom') return;
+    var rate = rateEl ? (parseFloat(rateEl.value)||getRate(s,sz)) : getRate(s,sz);
+    var rent = qty*rate*d;
+    total += rent;
+    lines += '<div style="display:flex;justify-content:space-between;font-size:.8rem"><span>'+sz+': '+qty+' × ₹'+rate+' × '+d+' दि.</span><span>₹'+rent.toLocaleString()+'</span></div>';
+  });
+  if (!total) { previewEl.style.display='none'; return; }
+  previewEl.innerHTML = '<div style="font-weight:700;margin-bottom:.4rem;color:var(--orange)">📊 अंदाजे भाडे ('+d+' दिवस)</div>'+lines
+    +'<div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px solid var(--orange);margin-top:.4rem;padding-top:.4rem"><span>एकूण</span><span>₹'+total.toLocaleString()+'</span></div>';
+  previewEl.style.display = 'block';
+}
+
+function saveGive() {
+  var date = document.getElementById('give-date').value;
+  var s = gs(activeSiteId);
+  // Block if give date is after site endDate
+  if (s.endDate && date > s.endDate) {
+    if (!confirm('⚠️ तारीख साइट बंद तारखेपेक्षा जास्त आहे!\n'+fd(date)+' > '+fd(s.endDate)+'\n\nतरी पुढे जायचे का?')) return;
+  }
+  var plates = readPlateRows('give-rows');
+  if (!Object.keys(plates).length) { alert('किमान एक प्लेट टाका'); return; }
+  document.getElementById('give-rows').querySelectorAll('div').forEach(function(row){
+    var szEl=row.querySelector('.pr-sz'); var rEl=row.querySelector('.pr-rate');
+    if (szEl&&rEl&&szEl.value.trim()&&szEl.value!=='custom') { s.rates=s.rates||{}; s.rates[szEl.value.trim()]=parseFloat(rEl.value)||2; }
+  });
+  var expectedReturn = document.getElementById('give-expected-return').value || '';
+  DB.transactions.push({ id: nid(), siteId: activeSiteId, type: 'give', date: date, plates: plates, expectedReturn: expectedReturn });
+  if (expectedReturn && !s.endDate) { s.endDate = expectedReturn; }
+  saveDB(); closeM('m-give'); renderSites(); renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// RETURN PLATES
+// ═══════════════════════════════════════════
+function showReturn(siteId) {
+  activeSiteId = siteId;
+  var s = gs(siteId); var c = gc(s.customerId);
+  document.getElementById('return-info').textContent = (c?c.name:'?')+' — '+s.siteAddress;
+  document.getElementById('return-date').value = today();
+  var cur = plateMap(siteId);
+  var prefill = Object.keys(cur).filter(function(sz){ return cur[sz]>0; }).map(function(sz){ return {sz:sz, qty:'', rate:getRate(s,sz), out:cur[sz]}; });
+  initPlateRows('return-rows', true, prefill.length ? prefill : null);
+  calcReturnRent();
+  openM('m-return');
+}
+function calcReturnRent() {
+  var s = gs(activeSiteId);
+  if (!s) return;
+  var date = document.getElementById('return-date').value || today();
+  var html = ''; var total = 0;
+
+  document.getElementById('return-rows').querySelectorAll('div').forEach(function(row){
+    var szEl=row.querySelector('.pr-sz'); var qtyEl=row.querySelector('.pr-qty');
+    if (!szEl||!qtyEl) return;
+    var sz=szEl.value.trim(); var qty=parseInt(qtyEl.value)||0;
+    if (!sz||qty<=0||sz==='custom') return;
+    var rate = getRate(s, sz);
+
+    // FIFO: find oldest batch first, calculate days from that batch's date
+    var batches = DB.transactions.filter(function(t){ return t.siteId===activeSiteId&&t.type==='give'&&t.plates&&t.plates[sz]; })
+      .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
+    // Apply previous returns to consume batches
+    var consumed = {};
+    DB.transactions.filter(function(t){ return t.siteId===activeSiteId&&t.type==='return'&&t.plates&&t.plates[sz]; })
+      .forEach(function(t){ consumed[sz]=(consumed[sz]||0)+(t.plates[sz]||0); });
+    var toConsume = consumed[sz]||0;
+    var remaining = qty;
+    var rentForSz = 0;
+    var detail = '';
+    batches.forEach(function(b){
+      var batchQty = b.plates[sz]||0;
+      // First consume already-returned from this batch
+      var skip = Math.min(batchQty, toConsume);
+      batchQty -= skip; toConsume -= skip;
+      if (batchQty <= 0) return;
+      // How many of THIS return come from this batch?
+      var fromBatch = Math.min(batchQty, remaining);
+      if (fromBatch <= 0) return;
+      remaining -= fromBatch;
+      var d = daysBetween(b.date, date);
+      var r = fromBatch * rate * d;
+      rentForSz += r;
+      detail += fromBatch+' नग ('+fd(b.date)+'→'+d+' दि.) ';
+    });
+    total += rentForSz;
+    html += '<div class="sum-row"><span>'+sz+': '+detail+'× ₹'+rate+'</span><span>₹'+Math.round(rentForSz).toLocaleString()+'</span></div>';
+  });
+  html += '<div class="sum-row total"><span>एकूण भाडे</span><span style="color:var(--red)">₹'+Math.round(total).toLocaleString()+'</span></div>';
+  document.getElementById('rent-calc').innerHTML = html;
+}
+function saveReturn() {
+  var s = gs(activeSiteId);
+  var date = document.getElementById('return-date').value;
+  var plates = {}; var total = 0;
+  var cur = plateMap(activeSiteId);
+  var ok = true;
+
+  document.getElementById('return-rows').querySelectorAll('div').forEach(function(row){
+    var szEl=row.querySelector('.pr-sz'); var qtyEl=row.querySelector('.pr-qty');
+    if (!szEl||!qtyEl) return;
+    var sz=szEl.value.trim(); var qty=parseInt(qtyEl.value)||0;
+    if (!sz||qty<=0||sz==='custom') return;
+    if ((cur[sz]||0) < qty) { alert(sz+': फक्त '+(cur[sz]||0)+' नग बाहेर आहेत'); ok=false; return; }
+    var rate = getRate(s, sz);
+
+    // FIFO rent calc
+    var batches = DB.transactions.filter(function(t){ return t.siteId===activeSiteId&&t.type==='give'&&t.plates&&t.plates[sz]; })
+      .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
+    var consumed = 0;
+    DB.transactions.filter(function(t){ return t.siteId===activeSiteId&&t.type==='return'&&t.plates&&t.plates[sz]; })
+      .forEach(function(t){ consumed+=(t.plates[sz]||0); });
+    var remaining = qty;
+    batches.forEach(function(b){
+      var batchQty = b.plates[sz]||0;
+      var skip = Math.min(batchQty, consumed); batchQty -= skip; consumed -= skip;
+      if (batchQty <= 0) return;
+      var fromBatch = Math.min(batchQty, remaining);
+      if (fromBatch <= 0) return;
+      remaining -= fromBatch;
+      total += fromBatch * rate * daysBetween(b.date, date);
+    });
+    plates[sz] = qty;
+  });
+  if (!ok) return;
+  if (!Object.keys(plates).length) { alert('किमान एक प्लेट परत करा'); return; }
+  DB.transactions.push({ id: nid(), siteId: activeSiteId, type: 'return', date: date, plates: plates, rentAmount: Math.round(total) });
+  saveDB(); closeM('m-return'); renderSites(); renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// PAYMENT
+// ═══════════════════════════════════════════
+function showPay(siteId) {
+  activeSiteId = siteId;
+  var s = gs(siteId); var c = gc(s.customerId);
+  var bal = Math.round(siteBalance(siteId));
+  document.getElementById('pay-info').textContent = (c?c.name:'?')+' — बाकी: ₹'+Math.abs(bal).toLocaleString();
+  document.getElementById('pay-date').value = today();
+  document.getElementById('pay-amt').value = bal > 0 ? bal : '';
+  document.getElementById('pay-note').value = '';
+  openM('m-pay');
+}
+function savePayment() {
+  var amt = parseFloat(document.getElementById('pay-amt').value);
+  if (!amt||amt<=0) { alert('रक्कम टाका'); return; }
+  var mode = document.getElementById('pay-mode').value;
+  var note = document.getElementById('pay-note').value;
+  var fullNote = mode + (note ? ' · '+note : '');
+  DB.transactions.push({ id: nid(), siteId: activeSiteId, type: 'payment', date: document.getElementById('pay-date').value, amount: amt, note: fullNote });
+  saveDB(); closeM('m-pay'); renderSites(); renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// DAMAGE
+// ═══════════════════════════════════════════
+function showDamage(siteId) {
+  activeSiteId = siteId;
+  var s = gs(siteId); var c = gc(s.customerId);
+  document.getElementById('damage-info').textContent = (c?c.name:'?')+' — '+s.siteAddress;
+  document.getElementById('damage-date').value = today();
+  document.getElementById('damage-qty').value = '';
+  document.getElementById('damage-rate').value = '';
+  document.getElementById('damage-sz').value = '';
+  document.getElementById('damage-note').value = '';
+  document.getElementById('damage-total').style.display = 'none';
+  openM('m-damage');
+}
+document.getElementById('damage-qty').addEventListener && document.addEventListener('input', function(e){
+  if (e.target.id==='damage-qty'||e.target.id==='damage-rate') {
+    var q=parseInt(document.getElementById('damage-qty').value)||0;
+    var r=parseFloat(document.getElementById('damage-rate').value)||0;
+    var el=document.getElementById('damage-total');
+    if (q&&r) { el.textContent='एकूण नुकसान: ₹'+(q*r).toLocaleString(); el.style.display='block'; }
+    else { el.style.display='none'; }
+  }
+});
+function saveDamage() {
+  var qty = parseInt(document.getElementById('damage-qty').value)||0;
+  var rate = parseFloat(document.getElementById('damage-rate').value)||0;
+  var sz = document.getElementById('damage-sz').value.trim();
+  if (!qty||qty<=0) { alert('नग टाका'); return; }
+  var amt = qty * rate;
+  DB.transactions.push({ id: nid(), siteId: activeSiteId, type: 'damage', date: document.getElementById('damage-date').value, qty: qty, sz: sz, damageRate: rate, amount: amt, note: document.getElementById('damage-note').value });
+  saveDB(); closeM('m-damage'); renderSites(); renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// SITE DETAIL
+// ═══════════════════════════════════════════
+function showDetail(siteId) {
+  detailSiteId = siteId;
+  var s = gs(siteId); var c = gc(s.customerId);
+  document.getElementById('detail-title').textContent = c?c.name:'साइट तपशील';
+
+  var cur = plateMap(siteId);
+  var endDate = s.endDate || today();
+
+  // Use unified FIFO engine
+  var running = calcRunningRent(siteId, endDate);
+  var runningRent = running.runningRent;
+  var bdRows = '';
+  running.breakdown.forEach(function(b){
+    bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);font-size:.78rem">';
+    bdRows += '<span style="color:var(--muted)">'+b.sz+': '+b.qty+' × ₹'+b.rate+' × '+b.days+' दि. ('+fd(b.from)+'→)</span>';
+    bdRows += '<span>₹'+Math.round(b.rent).toLocaleString()+'</span></div>';
+  });
+  var billedRent = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='return') billedRent+=t.rentAmount||0; });
+  if (billedRent > 0) {
+    bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);font-size:.78rem">';
+    bdRows += '<span style="color:var(--muted)">परत केलेल्या प्लेट्सचे भाडे</span><span>₹'+billedRent.toLocaleString()+'</span></div>';
+  }
+  var damageAmt = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='damage') damageAmt+=t.amount||0; });
+  if (damageAmt > 0) {
+    bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:.78rem">';
+    bdRows += '<span style="color:var(--red)">⚠️ नुकसान</span><span style="color:var(--red)">₹'+damageAmt.toLocaleString()+'</span></div>';
+  }
+  var transport = s.transport||0;
+  if (transport > 0) {
+    bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:.78rem">';
+    bdRows += '<span style="color:var(--muted)">🚛 वाहतूक</span><span>₹'+transport.toLocaleString()+'</span></div>';
+  }
+
+  var rentAmt = runningRent + billedRent + damageAmt + transport;
+  var paid = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='payment') paid+=t.amount||0; });
+  var bal = Math.round(siteBalance(siteId));
+  var days = Math.max(1, Math.ceil((new Date(endDate)-new Date(s.startDate))/86400000));
+
+  var txns = DB.transactions.filter(function(t){ return t.siteId===siteId; }).sort(function(a,b){ return new Date(b.date)-new Date(a.date); });
+
+  var histHtml = '';
+  if (txns.length===0) {
+    histHtml = '<div style="text-align:center;padding:1rem;color:var(--muted)">कोणतेही व्यवहार नाहीत</div>';
+  } else {
+    txns.forEach(function(t){
+      var icon = t.type==='give'?'📤':t.type==='return'?'📥':t.type==='damage'?'⚠️':'💵';
+      var label = t.type==='give'?'प्लेट्स दिल्या':t.type==='return'?'प्लेट्स परत':t.type==='damage'?'नुकसान नोंद':'पेमेंट';
+      var detail = t.plates ? Object.keys(t.plates).map(function(k){ return k+':'+t.plates[k]; }).join(', ') : (t.note||'');
+
+      // For give: calculate how much rent has accrued on these plates so far (to endDate)
+      var giveRentSoFar = 0;
+      if (t.type === 'give' && t.plates) {
+        // Find how many of this batch's plates are still out (not yet returned)
+        // Simple: use per-size running rent from this give date to endDate
+        Object.keys(t.plates).forEach(function(sz){
+          var qGiven = t.plates[sz]||0;
+          // Count how many of this size were returned AFTER this give
+          var returnedAfter = 0;
+          DB.transactions.filter(function(r){ return r.siteId===siteId&&r.type==='return'&&r.plates&&r.plates[sz]&&r.date>=t.date; })
+            .forEach(function(r){ returnedAfter += r.plates[sz]||0; });
+          var stillOut = Math.max(0, qGiven - returnedAfter);
+          if (stillOut > 0) {
+            var rate = getRate(s, sz);
+            var d = daysBetween(t.date, endDate);
+            giveRentSoFar += stillOut * rate * d;
+          }
+        });
+      }
+
+      var amtHtml = '';
+      if (t.type==='payment') { amtHtml = '-₹'+(t.amount||0).toLocaleString(); }
+      else if (t.type==='damage') { amtHtml = '₹'+(t.amount||0).toLocaleString(); }
+      else if (t.type==='return' && t.rentAmount) { amtHtml = '₹'+t.rentAmount.toLocaleString(); }
+      else if (t.type==='give' && giveRentSoFar > 0) { amtHtml = '<span style="font-size:.78rem;color:var(--orange)">~₹'+Math.round(giveRentSoFar).toLocaleString()+'</span>'; }
+
+      var cls = t.type==='payment'?'neg':'pos';
+      histHtml += '<div class="hist-item"><div class="hist-icon '+t.type+'">'+icon+'</div>';
+      histHtml += '<div class="hist-detail"><div class="hist-title">'+label+'</div>';
+      histHtml += '<div class="hist-sub">'+fd(t.date)+(detail?' · '+detail:'')+'</div>';
+      if (t.type==='give' && giveRentSoFar > 0) histHtml += '<div style="font-size:.72rem;color:var(--orange)">आजपर्यंत: ~₹'+Math.round(giveRentSoFar).toLocaleString()+'</div>';
+      if (t.rentAmount) histHtml += '<div style="font-size:.75rem;color:var(--orange)">भाडे: ₹'+t.rentAmount.toLocaleString()+'</div>';
+      histHtml += '</div><div class="hist-amt '+cls+'">'+amtHtml+'</div></div>';
+    });
+  }
+
+  var html = '';
+  html += '<div class="alert '+(bal>0?'alert-red':'alert-green')+'">';
+  html += bal>0?'एकूण बाकी: <strong>₹'+bal.toLocaleString()+'</strong>':'जमा: <strong>₹'+Math.abs(bal).toLocaleString()+'</strong>';
+  html += '</div>';
+
+  // Follow-up note
+  html += '<div class="fg"><label>📝 फॉलो-अप टीप</label>';
+  html += '<input type="text" id="followup-note" value="'+(s.followUpNote||'')+'" placeholder="उदा. सोमवारी परत करणार...">';
+  html += '</div>';
+  html += '<button onclick="saveFollowUp('+siteId+')" style="width:100%;background:var(--blue);color:#fff;border:none;padding:.5rem;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:.75rem">💾 टीप जतन करा</button>';
+
+  // Calculator panel
+  html += '<div class="card" style="border:2px solid var(--orange);margin-bottom:.75rem">';
+  html += '<div style="font-weight:800;font-size:.9rem;color:var(--orange);margin-bottom:.75rem">🧮 भाडे हिशोब</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem">';
+  html += '<div><div style="font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.3rem">📅 सुरुवात</div><div style="font-size:.9rem;font-weight:700">'+fd(s.startDate)+'</div></div>';
+  html += '<div><div style="font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.3rem">📅 शेवट तारीख</div>';
+  html += '<input type="date" id="ed-'+siteId+'" value="'+endDate+'" style="width:100%;padding:.35rem;border:1.5px solid var(--orange);border-radius:6px;font-size:.85rem;font-family:inherit" oninput="recalcDetail('+siteId+')">';
+  html += '</div></div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem">';
+  html += '<div style="background:var(--orange-bg);border-radius:8px;padding:.5rem;text-align:center"><div id="dt-'+siteId+'" style="font-size:1.4rem;font-weight:800;color:var(--orange)">'+days+'</div><div style="font-size:.68rem;color:var(--muted)">दिवस</div></div>';
+  html += '<div style="background:var(--red-bg);border-radius:8px;padding:.5rem;text-align:center"><div id="rt-'+siteId+'" style="font-size:1.4rem;font-weight:800;color:var(--red)">₹'+Math.round(rentAmt).toLocaleString()+'</div><div style="font-size:.68rem;color:var(--muted)">एकूण भाडे</div></div>';
+  html += '</div>';
+  html += '<div id="bd-'+siteId+'">'+bdRows+'</div>';
+  html += '<div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--border)">';
+  html += '<div class="sum-row"><span>भाडे</span><span id="bl-rent-'+siteId+'">₹'+Math.round(rentAmt).toLocaleString()+'</span></div>';
+  html += '<div class="sum-row"><span>जमा पैसे</span><span style="color:var(--green)">- ₹'+paid.toLocaleString()+'</span></div>';
+  html += '<div class="sum-row total"><span>एकूण बाकी</span><span id="bl-bal-'+siteId+'" style="color:'+(bal>0?'var(--red)':'var(--green)')+'">₹'+Math.abs(bal).toLocaleString()+'</span></div>';
+  html += '</div>';
+  html += '<button onclick="saveEndDate('+siteId+')" style="margin-top:.6rem;width:100%;background:var(--orange);color:#fff;border:none;padding:.5rem;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit">💾 तारीख जतन करा</button>';
+  html += '</div>';
+
+  // Plates out
+  html += '<div class="card" style="margin-bottom:.75rem">';
+  html += '<div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.5rem">📦 सध्या बाहेर असलेल्या प्लेट्स</div>';
+  var hasPlates = false;
+  Object.keys(cur).forEach(function(sz){ if(cur[sz]>0){ hasPlates=true; html+='<div class="sum-row"><span>'+sz+'</span><span class="fw7">'+cur[sz]+' नग</span></div>'; } });
+  if (!hasPlates) html += '<div style="color:var(--muted);font-size:.82rem">सर्व प्लेट्स परत आल्या ✅</div>';
+  html += '</div>';
+
+  html += '<div class="sec-title">व्यवहार इतिहास</div>';
+  html += '<div class="card">'+histHtml+'</div>';
+
+  document.getElementById('detail-body').innerHTML = html;
+  openM('m-detail');
+}
+
+function saveFollowUp(siteId) {
+  var s = gs(siteId);
+  s.followUpNote = document.getElementById('followup-note').value.trim();
+  saveDB();
+  alert('✅ टीप जतन झाली');
+}
+
+function recalcDetail(siteId) {
+  var s = gs(siteId);
+  var edEl = document.getElementById('ed-'+siteId);
+  if (!edEl||!edEl.value) return;
+  var endDate = edEl.value;
+
+  var running = calcRunningRent(siteId, endDate);
+  var runningRent = running.runningRent;
+  var bdRows = '';
+  running.breakdown.forEach(function(b){
+    bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);font-size:.78rem"><span style="color:var(--muted)">'+b.sz+': '+b.qty+' × ₹'+b.rate+' × '+b.days+' दि. ('+fd(b.from)+'→)</span><span>₹'+Math.round(b.rent).toLocaleString()+'</span></div>';
+  });
+
+  var billedRent = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='return') billedRent+=t.rentAmount||0; });
+  if (billedRent > 0) bdRows += '<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:.78rem"><span style="color:var(--muted)">परत केलेल्या प्लेट्सचे भाडे</span><span>₹'+billedRent.toLocaleString()+'</span></div>';
+
+  var damageAmt = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='damage') damageAmt+=t.amount||0; });
+  var transport = s.transport||0;
+
+  var totalRent = runningRent + billedRent + damageAmt + transport;
+  var paid = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='payment') paid+=t.amount||0; });
+  var bal = totalRent - paid;
+  var days = Math.max(1, Math.ceil((new Date(endDate)-new Date(s.startDate))/86400000));
+
+  var dEl=document.getElementById('dt-'+siteId);
+  var rEl=document.getElementById('rt-'+siteId);
+  var blRent=document.getElementById('bl-rent-'+siteId);
+  var blBal=document.getElementById('bl-bal-'+siteId);
+  var bdEl=document.getElementById('bd-'+siteId);
+  if(dEl) dEl.textContent=days;
+  if(rEl) rEl.textContent='₹'+Math.round(totalRent).toLocaleString();
+  if(blRent) blRent.textContent='₹'+Math.round(totalRent).toLocaleString();
+  if(blBal){ blBal.textContent='₹'+Math.abs(Math.round(bal)).toLocaleString(); blBal.style.color=bal>0?'var(--red)':'var(--green)'; }
+  if(bdEl) bdEl.innerHTML=bdRows;
+}
+
+function saveEndDate(siteId) {
+  var edEl = document.getElementById('ed-'+siteId);
+  if (!edEl||!edEl.value) { alert('तारीख निवडा'); return; }
+  var s = gs(siteId);
+  s.endDate = edEl.value;
+  saveDB();
+  var days = Math.max(1, Math.ceil((new Date(edEl.value)-new Date(s.startDate))/86400000));
+  alert('✅ जतन झाले! '+days+' दिवस');
+  showDetail(siteId);
+}
+
+function closeSiteAction() {
+  if (!confirm('साइट बंद करायची का?')) return;
+  var s = gs(detailSiteId);
+  s.status = 'closed'; s.closedDate = today();
+  saveDB(); closeM('m-detail'); renderSites(); renderDashboard();
+}
+
+// ═══════════════════════════════════════════
+// RECEIPT — FIXED, unified with siteBalance
+// ═══════════════════════════════════════════
+function buildReceiptHTML(siteId) {
+  var s = gs(siteId);
+  if (!s) return '';
+  var c = gc(s.customerId);
+  var endDate = s.endDate || today();
+  var days = Math.max(1, Math.ceil((new Date(endDate)-new Date(s.startDate))/86400000));
+  var cur = plateMap(siteId);
+
+  // Build plate table rows: track per-size gives/returns
+  var firstGiveMap = {}, extraGiveMap = {}, returnedMap = {}, seenSz = {};
+  DB.transactions.filter(function(t){ return t.siteId===siteId&&(t.type==='give'||t.type==='return'); })
+    .sort(function(a,b){ return new Date(a.date)-new Date(b.date); })
+    .forEach(function(t){
+      if (t.type==='give') {
+        Object.keys(t.plates||{}).forEach(function(sz){
+          var q = t.plates[sz]||0;
+          if (!seenSz[sz]) { seenSz[sz]=true; firstGiveMap[sz]=(firstGiveMap[sz]||0)+q; }
+          else { extraGiveMap[sz]=(extraGiveMap[sz]||0)+q; }
+        });
+      } else {
+        Object.keys(t.plates||{}).forEach(function(sz){ returnedMap[sz]=(returnedMap[sz]||0)+(t.plates[sz]||0); });
+      }
+    });
+
+  var allSzUsed = {};
+  DB.transactions.filter(function(t){ return t.siteId===siteId&&(t.type==='give'||t.type==='return'); })
+    .forEach(function(t){ Object.keys(t.plates||{}).forEach(function(sz){ allSzUsed[sz]=true; }); });
+  var allSzOrdered = DB.plateSizes.filter(function(sz){ return allSzUsed[sz]; });
+  Object.keys(allSzUsed).forEach(function(sz){ if(DB.plateSizes.indexOf(sz)<0) allSzOrdered.push(sz); });
+
+  var totalFirst=0,totalExtra=0,totalReturned=0,totalOut=0;
+  var plateRows='';
+
+  // Use unified FIFO engine
+  var running = calcRunningRent(siteId, endDate);
+  var runningRent = running.runningRent;
+  var billedRent = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='return') billedRent+=t.rentAmount||0; });
+  var damageAmt = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='damage') damageAmt+=t.amount||0; });
+  var transport = s.transport||0;
+  var totalRentOnReceipt = runningRent + billedRent + damageAmt + transport;
+
+  allSzOrdered.forEach(function(sz){
+    var first=firstGiveMap[sz]||0;
+    var extra=extraGiveMap[sz]||0;
+    var jama=returnedMap[sz]||0;
+    var out=Math.max(0,cur[sz]||0);
+    totalFirst+=first; totalExtra+=extra; totalReturned+=jama; totalOut+=out;
+    if (!first && !extra && !jama && !out) return;
+    plateRows += '<tr>';
+    plateRows += '<td>'+sz+'</td>';
+    plateRows += '<td style="text-align:center">'+(first||'—')+'</td>';
+    plateRows += '<td style="text-align:center">'+(extra>0?'+ '+extra:'—')+'</td>';
+    plateRows += '<td style="text-align:center">'+(jama||'—')+'</td>';
+    plateRows += '<td style="text-align:center;font-weight:700">'+(out>0?out:'0')+'</td>';
+    plateRows += '</tr>';
+  });
+
+  var paid = 0;
+  DB.transactions.forEach(function(t){ if(t.siteId===siteId&&t.type==='payment') paid+=t.amount||0; });
+  var balance = totalRentOnReceipt - paid;
+
+  // Rent breakdown for receipt — FIFO per batch
+  var rentBreak = '';
+  running.breakdown.forEach(function(b){
+    rentBreak += '<tr><td>'+b.sz+': '+b.qty+' × ₹'+b.rate+' × '+b.days+' दि. ('+fd(b.from)+'→)</td><td style="text-align:right">₹'+Math.round(b.rent).toLocaleString()+'</td></tr>';
+  });
+  if (billedRent > 0) rentBreak += '<tr><td>परत केलेल्या प्लेट्सचे भाडे</td><td style="text-align:right">₹'+billedRent.toLocaleString()+'</td></tr>';
+  if (damageAmt > 0) rentBreak += '<tr><td>⚠️ नुकसान</td><td style="text-align:right">₹'+damageAmt.toLocaleString()+'</td></tr>';
+  if (transport > 0) rentBreak += '<tr><td>🚛 वाहतूक खर्च</td><td style="text-align:right">₹'+transport.toLocaleString()+'</td></tr>';
+
+  return `<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Paris Plates - पावती #${siteId}</title>
+<style>
+@page { size: A4 portrait; margin: 10mm 12mm 10mm 12mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans Devanagari', Mangal, 'Arial Unicode MS', Arial, sans-serif; font-size: 9.5pt; color: #000; background: #fff; width: 186mm; }
+.owner { float: right; font-size: 7pt; text-align: right; line-height: 1.6; }
+.namah { text-align: center; font-size: 7.5pt; color: #555; margin-bottom: 2mm; }
+.hdr { border: 2.5px solid #000; border-radius: 4px; text-align: center; padding: 3px 8px 5px; margin-bottom: 3.5mm; overflow: hidden; }
+.logo { font-family: 'Arial Black', Arial, sans-serif; font-size: 22pt; font-weight: 900; letter-spacing: 8px; border: 2.5px solid #000; display: inline-block; padding: 0 14px; border-radius: 28px; line-height: 1.4; }
+.hs1 { font-size: 9pt; font-weight: 700; }
+.hs2 { font-size: 7.5pt; color: #333; }
+table.ig { width: 100%; border-collapse: collapse; margin-bottom: 3mm; font-size: 8.5pt; }
+table.ig td { padding: 2px 0; }
+.ul { border-bottom: 1px solid #000; display: inline-block; min-width: 50px; }
+.pabox { border: 1.5px solid #000; display: inline-block; padding: 0 8px; font-weight: 700; min-width: 28px; text-align: center; }
+table.pt { width: 100%; border-collapse: collapse; margin-bottom: 3mm; font-size: 8.5pt; }
+table.pt th { border: 1.5px solid #000; padding: 4px; font-weight: 700; text-align: center; background: #e0e0e0; font-size: 8pt; }
+table.pt td { border: 1px solid #aaa; padding: 3px 5px; }
+table.pt td:first-child { text-align: left; }
+table.pt td:not(:first-child) { text-align: center; }
+.sec td { background: #d0d0d0; font-weight: 700; font-size: 8pt; text-align: center; border: 1.5px solid #000; padding: 3px; }
+.tot td { background: #b8b8b8; font-weight: 700; font-size: 9pt; border: 1.5px solid #000; padding: 4px 5px; }
+.tot td:first-child { text-align: left; }
+.tot td:not(:first-child) { text-align: center; }
+.rbox { border: 1.5px solid #000; padding: 4px 7px; margin-bottom: 3mm; font-size: 8.5pt; }
+.rbox table { width: 100%; border-collapse: collapse; }
+.rbox td { padding: 2px 0; }
+.rbox .rtotal td { border-top: 1px solid #000; font-weight: 700; padding-top: 3px; }
+table.sum { width: 100%; border-collapse: collapse; margin-bottom: 3mm; font-size: 8.5pt; }
+table.sum td { padding: 2px 3px; }
+.sul { display: inline-block; border-bottom: 1px solid #000; min-width: 50px; }
+.bal { border: 2.5px solid #000; display: table; width: 100%; padding: 5px 8px; margin-bottom: 3mm; font-size: 12pt; font-weight: 800; }
+.bal-l { display: table-cell; }
+.bal-r { display: table-cell; text-align: right; }
+.mach { background: #111; color: #fff; text-align: center; font-size: 6.5pt; padding: 4px; margin-bottom: 3mm; letter-spacing: .3px; }
+.ava { border: 2px solid #000; display: inline-block; padding: 2px 10px; font-size: 8.5pt; font-weight: 700; margin-bottom: 4mm; }
+table.sig { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-top: 2mm; }
+table.sig td { padding: 2px; }
+.pbtn { text-align: center; padding: 8mm 0 3mm; border-top: 1px dashed #bbb; margin-top: 5mm; }
+@media print { .pbtn { display: none; } body { width: 186mm; } }
+</style>
+</head>
+<body>
+<div class="owner">श्री. संदीप रमेश देवरे<br>Mo. 9823871089</div>
+<div class="namah">|| श्री गणेशाय नमः ||</div>
+<div class="hdr">
+  <div class="logo">PARIS</div><br>
+  <div class="hs1">सेंट्रिंग प्लेट्स अँड प्लायवुड सप्लायर्स</div>
+  <div class="hs2">भावसागर नगर, नळकेस रोड, नामपूर (सटाणा)</div>
+</div>
+<table class="ig">
+  <tr>
+    <td style="width:32mm"><b>पा. नं.</b> <span class="pabox">${siteId}</span></td>
+    <td></td>
+    <td style="text-align:right;white-space:nowrap"><b>दि.</b> <span class="ul">&nbsp;${fd(today())}</span></td>
+  </tr>
+  <tr>
+    <td colspan="2"><b>श्री.</b> <span class="ul" style="min-width:180px">&nbsp;${c?c.name:''}</span></td>
+    <td style="text-align:right;white-space:nowrap"><b>मो.</b> <span class="ul" style="min-width:70px">&nbsp;${c?(c.phone||''):''}</span></td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>घराचा पत्ता :</b> <span class="ul" style="min-width:320px">&nbsp;${c?(c.address||''):''}</span></td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>साइटचा पत्ता :</b> <span class="ul" style="min-width:300px">&nbsp;${s.siteAddress||''}</span></td>
+  </tr>
+  <tr>
+    <td colspan="3" style="font-size:8pt;padding-top:2px">दि. <b>${fd(s.startDate)}</b> ते दि. <span class="ul" style="min-width:100px">&nbsp;${fd(endDate)}</span> पर्यंत खालील तपशीलाप्रमाणे प्लेट्स / प्लायवुड भाड्याने घेतल्या आहेत. (एकूण <b>${days}</b> दिवस)</td>
+  </tr>
+</table>
+<table class="pt">
+  <thead>
+    <tr>
+      <th style="width:22%">साइझ</th>
+      <th style="width:20%">पहिली खेप</th>
+      <th style="width:18%">नवीन</th>
+      <th style="width:18%">परत आल्या</th>
+      <th style="width:22%">सध्या बाहेर</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="sec"><td colspan="5">सेंट्रिंग प्लेट्स</td></tr>
+    ${plateRows}
+    <tr class="tot">
+      <td>एकूण नग :–</td>
+      <td>${totalFirst}</td>
+      <td>${totalExtra>0?'+ '+totalExtra:'—'}</td>
+      <td>${totalReturned||'—'}</td>
+      <td>${totalOut}</td>
+    </tr>
+  </tbody>
+</table>
+<div class="rbox">
+  <table>
+    <tr><td colspan="2" style="font-weight:700;font-size:9pt;padding-bottom:3px">भाडे हिशोब (${fd(s.startDate)} ते ${fd(endDate)} = ${days} दिवस)</td></tr>
+    ${rentBreak}
+    <tr class="rtotal">
+      <td>एकूण भाडे</td>
+      <td style="text-align:right">₹${Math.round(totalRentOnReceipt).toLocaleString()}</td>
+    </tr>
+    <tr>
+      <td style="color:#555">जमा पैसे</td>
+      <td style="text-align:right;color:#555">- ₹${paid.toLocaleString()}</td>
+    </tr>
+  </table>
+</div>
+<table class="sum">
+  <tr>
+    <td style="width:52%">मागील बाकी / शिल्लक रु. <span class="sul">&nbsp;</span></td>
+    <td>सध्या बाहेर प्लेट्स <b>${totalOut}</b> ..... नग</td>
+  </tr>
+  <tr>
+    <td>जमा रु. <span class="sul">&nbsp;${paid.toLocaleString()}</span></td>
+    <td>प्लायवुड <span class="sul">&nbsp;</span> ..... नग</td>
+  </tr>
+  <tr>
+    <td>एकूण रु. <span class="sul">&nbsp;${Math.round(totalRentOnReceipt).toLocaleString()}</span></td>
+    <td>एकूण प्लेट्स <b>${totalOut}</b> ..... नग</td>
+  </tr>
+</table>
+<div class="bal">
+  <span class="bal-l">एकूण बाकी (Balance Due) :</span>
+  <span class="bal-r">रु. ${Math.abs(Math.round(balance)).toLocaleString()}/-</span>
+</div>
+<div class="mach">धम्मस मशिन, ट्रेकर, मिक्सर मशिन, व्हायब्रेटर, गोल कॉलम, ड्रिल मशिन, वेल्डिंग मशिन, टॉली भाड्याने मिळेल.</div>
+<div class="ava">रविवार अवकाश</div>
+<table class="sig">
+  <tr>
+    <td style="width:55%">ठेकेदाराची सही : _______________________</td>
+    <td style="text-align:right">ग्राहकाची सही : _______________________</td>
+  </tr>
+  <tr>
+    <td style="padding-top:6mm">देणार</td>
+    <td style="text-align:right;padding-top:6mm">मो. _______________________</td>
+  </tr>
+</table>
+<div class="pbtn">
+  <button onclick="window.print()" style="padding:9px 32px;font-size:11pt;font-weight:700;background:#000;color:#fff;border:none;border-radius:5px;cursor:pointer">🖨️ Print / PDF जतन करा</button>
+  <p style="font-size:7.5pt;color:#888;margin-top:5px">Chrome: Ctrl+P → Destination: Save as PDF</p>
+</div>
+</body>
+</html>`;
+}
+
+function downloadReceipt() {
+  if (!detailSiteId) { alert('साइट उघडा'); return; }
+  var html = buildReceiptHTML(detailSiteId);
+  var blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+}
+
+function shareReceipt() {
+  if (!detailSiteId) { alert('साइट उघडा'); return; }
+  var html = buildReceiptHTML(detailSiteId);
+  if (navigator.share) {
+    var blob = new Blob([html], {type: 'text/html'});
+    var file = new File([blob], 'paris-pavti-'+detailSiteId+'.html', {type: 'text/html'});
+    navigator.share({ title: 'पावती #'+detailSiteId, files: [file] }).catch(function(){
+      downloadReceipt();
+    });
+  } else {
+    downloadReceipt();
+  }
+}
+
+// ═══════════════════════════════════════════
+// REPORTS
+// ═══════════════════════════════════════════
+function renderReports() {
+  var now = new Date();
+
+  // Dues with age
+  var dues = DB.sites.filter(function(s){ return s.status==='active'; })
+    .map(function(s){ return { s:s, c:gc(s.customerId), bal:Math.round(siteBalance(s.id)), age:Math.floor((now-new Date(s.startDate))/86400000) }; })
+    .filter(function(d){ return d.bal>0; })
+    .sort(function(a,b){ return b.bal-a.bal; });
+
+  var el = document.getElementById('dues-list');
+  if (dues.length===0) { el.innerHTML='<div class="empty"><div class="ei">✅</div><p>थकबाकी नाही</p></div>'; }
+  else {
+    var html='';
+    dues.forEach(function(d){
+      var ageColor = d.age > 60 ? 'var(--red)' : d.age > 30 ? 'var(--orange)' : 'var(--green)';
+      html+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center">';
+      html+='<div><div class="fw7">'+(d.c?d.c.name:'?')+'</div>';
+      html+='<div style="font-size:.78rem;color:var(--muted)">'+d.s.siteAddress+'</div>';
+      html+='<div style="font-size:.72rem;color:'+ageColor+'">⏱ '+d.age+' दिवसांपासून</div></div>';
+      html+='<div style="font-size:1.1rem;font-weight:800;color:var(--red)">₹'+d.bal.toLocaleString()+'</div>';
+      html+='</div></div>';
+    });
+    el.innerHTML=html;
+  }
+}
+
+// ═══════════════════════════════════════════
+// CSV
+// ═══════════════════════════════════════════
+function buildCSVRows(txnFilter) {
+  var rows = [];
+  var siteIds = [];
+  DB.transactions.forEach(function(t){ if(siteIds.indexOf(t.siteId)<0) siteIds.push(t.siteId); });
+
+  siteIds.forEach(function(siteId){
+    var s = gs(siteId); if(!s) return;
+    var c = gc(s.customerId);
+    var txns = DB.transactions.filter(function(t){ return t.siteId===siteId && txnFilter(t); })
+      .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
+    if (txns.length===0) return;
+
+    rows.push(['']);
+    rows.push(['=== साइट #'+siteId+' ===', (c?c.name:''), (s.siteAddress||''), 'सुरुवात: '+fd(s.startDate), s.endDate?('शेवट: '+fd(s.endDate)):'', 'स्थिती: '+(s.status==='active'?'चालू':'बंद')]);
+    rows.push(['तारीख','प्रकार','साइझ','नग','दर','दिवस','भाडे','पेमेंट','टीप']);
+
+    txns.forEach(function(t){
+      var type = t.type==='give'?'दिल्या':t.type==='return'?'परत':t.type==='damage'?'नुकसान':'पेमेंट';
+      if (t.type==='payment') {
+        rows.push([fd(t.date), type, '', '', '', '', '', t.amount||'', t.note||'']);
+      } else if (t.type==='damage') {
+        rows.push([fd(t.date), type, t.sz||'', t.qty||'', t.damageRate||'', '', '', t.amount||'', t.note||'']);
+      } else if (t.plates) {
+        var first = true;
+        Object.keys(t.plates).forEach(function(sz){
+          var qty = t.plates[sz];
+          var rate = getRate(s, sz);
+          if (first) { rows.push([fd(t.date), type, sz, qty, rate, '', t.rentAmount||'', '', '']); first = false; }
+          else { rows.push(['', '', sz, qty, rate, '', '', '', '']); }
+        });
+      }
+    });
+
+    var bal = Math.round(siteBalance(siteId));
+    var plates = totalPlatesOut(siteId);
+    rows.push(['', '--- एकूण ---', '', plates+' नग बाहेर', '', '', '', '', 'बाकी: ₹'+Math.abs(bal)]);
+  });
+  return rows;
+}
+
+function exportCSV() {
+  var rows = buildCSVRows(function(){ return true; });
+  if (rows.length===0) { alert('कोणतेही व्यवहार नाहीत'); return; }
+  dlCSV(rows, 'paris_all_'+today()+'.csv');
+}
+function exportMonthlyCSV() {
+  var now = new Date();
+  var month = now.getFullYear()+'-'+pad(now.getMonth()+1);
+  var rows = buildCSVRows(function(t){ return t.date && t.date.startsWith(month); });
+  if (rows.length===0) { alert('या महिन्यात कोणतेही व्यवहार नाहीत'); return; }
+  dlCSV(rows, 'paris_'+month+'.csv');
+}
+function dlCSV(rows, filename) {
+  var csv = '\uFEFF'+rows.map(function(r){ return r.map(function(v){ return '"'+String(v||'').replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display='none';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+}
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m) m.classList.remove('open'); });
+});
+
+// Damage input listener
+document.addEventListener('input', function(e){
+  if (e.target.id==='damage-qty'||e.target.id==='damage-rate') {
+    var q=parseInt(document.getElementById('damage-qty').value)||0;
+    var r=parseFloat(document.getElementById('damage-rate').value)||0;
+    var el=document.getElementById('damage-total');
+    if (q&&r) { el.textContent='एकूण नुकसान रक्कम: ₹'+(q*r).toLocaleString(); el.style.display='block'; }
+    else { el.style.display='none'; }
+  }
+  // Recalc give cost preview when qty/rate changes in give modal
+  if (e.target.closest && e.target.closest('#give-rows')) { calcGiveCost(); }
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+document.getElementById('s-date').value = today();
+</script>
+</body>
+</html>
